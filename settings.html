@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Pengaturan - PT. Baginda</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/settings.css">
+</head>
+<body>
+    <main id="app-container">
+        <header class="settings-header">
+            <a href="sales.html" class="btn-back">
+                <i class="fa-solid fa-arrow-left"></i>
+            </a>
+            <div class="header-text">
+                <h2>Pengaturan</h2>
+                <p>Konfigurasi PT Baginda Finance</p>
+            </div>
+        </header>
+
+        <section id="page-settings" class="page active">
+            <div class="card-container card-premium">
+                <h3 class="section-title"><i class="fa-solid fa-percent"></i> Konfigurasi Profit</h3>
+                <div class="input-group">
+                    <label>Margin Keuntungan (%)</label>
+                    <div class="input-with-symbol">
+                        <input type="number" id="setting-margin" placeholder="40">
+                        <span class="symbol">%</span>
+                    </div>
+                </div>
+                <button class="btn-primary" onclick="saveSettings()">
+                    <i class="fa-solid fa-floppy-disk"></i> Simpan Margin
+                </button>
+            </div>
+
+            <div class="card-container">
+                <div class="flex-header">
+                    <h3 class="section-title"><i class="fa-solid fa-store"></i> Daftar Cabang</h3>
+                    <span id="branch-count" class="badge-count">0</span>
+                </div>
+                <div id="branch-list-settings" class="branch-list">
+                    </div>
+                <button class="btn-add-branch" onclick="addNewBranch()">
+                    <i class="fa-solid fa-plus-circle"></i> Tambah Cabang
+                </button>
+            </div>
+            
+            <div class="card-container">
+    <h3 class="section-title"><i class="fa-solid fa-database"></i> Database Management</h3>
+    <p style="font-size: 0.7rem; color: var(--text-muted); margin-bottom: 15px;">
+        Gunakan fitur ini untuk memindahkan data ke HP lain atau mencadangkan data.
+    </p>
+    
+    <div style="display: flex; gap: 10px;">
+        <button class="btn-outline" onclick="exportData()" style="flex: 1;">
+            <i class="fa-solid fa-download"></i> Simpan ke File
+        </button>
+        
+        <label for="import-file" class="btn-outline" style="flex: 1; text-align: center; cursor: pointer;">
+            <i class="fa-solid fa-upload"></i> Masukkan File
+            <input type="file" id="import-file" style="display: none;" onchange="importData(event)">
+        </label>
+    </div>
+</div>
+
+            <div class="danger-zone">
+                <h3 class="section-title"><i class="fa-solid fa-triangle-exclamation"></i> Zona Bahaya</h3>
+                <p>Menghapus data akan menghilangkan seluruh riwayat transaksi secara permanen.</p>
+                <button class="btn-danger" onclick="clearAllData()">
+                    <i class="fa-solid fa-trash-can"></i> RESET DATABASE
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <div id="baginda-modal-container" class="modal-overlay">
+        <div class="modal-card">
+            <div id="modal-icon" class="modal-icon"></div>
+            <h3 id="modal-title">Konfirmasi</h3>
+            <p id="modal-message"></p>
+            <div class="modal-actions" id="modal-actions"></div>
+        </div>
+    </div>
+
+    <script src="javascript/core.js"></script>
+    <script src="javascript/settings.js"></script>
+</body>
+</html>

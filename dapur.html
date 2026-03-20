@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Inventaris Dapur - PT. Baginda</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/dapur.css">
+</head>
+<body>
+
+    <main id="app-container">
+    <section id="page-dapur" class="page active">
+        <header class="page-header" style="padding: 20px;">
+            <h2 style="font-weight: 800; color: var(--primary);"><i class="fa-solid fa-kitchen-set"></i> Dapur & Logistik</h2>
+            <p id="current-date-display" style="font-size: 0.75rem; color: var(--text-muted);"></p>
+        </header>
+
+        <div style="padding: 0 15px 100px 15px;">
+            <div class="section-container">
+                <div class="section-header">
+                    <h3>Bahan Baku</h3>
+                    <button class="btn-add-inline" onclick="openDapurModal('bahan')"><i class="fa-solid fa-plus"></i></button>
+                </div>
+                <div class="table-header">
+                    <span>Nama</span><span>Harga/Unit</span><span>Stok</span><span>Aksi</span>
+                </div>
+                <div id="list-bahan" class="list-wrapper"></div>
+            </div>
+
+            <div class="section-container">
+                <div class="section-header">
+                    <h3>Alat Pembungkus</h3>
+                    <button class="btn-add-inline" onclick="openDapurModal('alat')"><i class="fa-solid fa-plus"></i></button>
+                </div>
+                <div class="table-header">
+                    <span>Nama</span><span>Harga/Unit</span><span>Stok</span><span>Aksi</span>
+                </div>
+                <div id="list-alat" class="list-wrapper"></div>
+            </div>
+
+            <div class="section-container shopping-list-section">
+                <div class="section-header">
+                    <h3>Daftar Belanja</h3>
+                    <button class="btn-wa" onclick="sendToWhatsApp()"><i class="fa-brands fa-whatsapp"></i> Kirim</button>
+                </div>
+                <div id="list-belanja" class="list-wrapper"></div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<div class="modal-dapur" id="dapurModal">
+    <div class="modal-content-dapur">
+        <h3 id="dapurModalTitle">Tambah Data</h3>
+        <input type="hidden" id="itemCategory">
+        <input type="text" id="itemName" placeholder="Nama Item..." class="input-dapur">
+        <div style="display: flex; gap: 8px;">
+            <input type="text" id="itemPrice" placeholder="Harga (ex: 45.000)" class="input-dapur" style="flex:2">
+            <input type="text" id="itemUnit" placeholder="Unit (kg/pcs)" class="input-dapur" style="flex:1">
+        </div>
+        <div class="modal-actions">
+            <button class="btn-cancel" onclick="closeDapurModal()">Batal</button>
+            <button class="btn-save" onclick="saveDapurItem()">Simpan</button>
+        </div>
+    </div>
+</div>
+
+<div class="modal-dapur" id="belanjaModal">
+    <div class="modal-content-dapur">
+        <h3>Belanja Besok</h3>
+        <p id="labelBelanja" style="font-weight: 800; color: var(--primary);"></p>
+        <input type="hidden" id="belanjaId">
+        <input type="text" id="belanjaQty" placeholder="Berapa banyak mau dibeli? (ex: 1kg / 5pcs)" class="input-dapur">
+        <input type="text" id="belanjaPrice" placeholder="Estimasi Harga" class="input-dapur">
+        <div class="modal-actions">
+            <button class="btn-cancel" onclick="closeBelanjaModal()">Batal</button>
+            <button class="btn-save" onclick="addToShoppingList()">Oke</button>
+        </div>
+    </div>
+</div>
+
+    <nav class="bottom-nav">
+        <a href="sales.html" class="nav-item"><i class="fa-solid fa-house"></i><span>Sales</span></a>
+        <a href="grafik.html" class="nav-item"><i class="fa-solid fa-chart-line"></i><span>Grafik</span></a>
+        <a href="kalkulator.html" class="nav-item"><i class="fa-solid fa-calculator"></i><span>Kalkulator</span></a>
+        <a href="catatan.html" class="nav-item"><i class="fa-solid fa-note-sticky"></i><span>Catatan</span></a>
+        <a href="dapur.html" class="nav-item active"><i class="fa-solid fa-kitchen-set"></i><span>Dapur</span></a>
+        <a href="karyawan.html" class="nav-item"><i class="fa-solid fa-users"></i><span>Karyawan</span></a>
+    </nav>
+
+    <script src="javascript/core.js"></script>
+    <script src="javascript/dapur.js"></script>
+    <div class="modal-dapur" id="quickEditModal">
+    <div class="modal-content-dapur">
+        <h3 id="quickEditTitle">Ubah Data</h3>
+        <p id="quickEditLabel" style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 10px;"></p>
+        <input type="text" id="quickEditInput" class="input-dapur" placeholder="Masukkan nilai baru...">
+        <div class="modal-actions">
+            <button class="btn-cancel" onclick="closeQuickEdit()">Batal</button>
+            <button class="btn-save" onclick="saveQuickEdit()">Perbarui</button>
+        </div>
+    </div>
+</div>
+<div class="modal-dapur" id="deleteConfirmModal">
+    <div class="modal-content-dapur" style="text-align: center;">
+        <div style="color: #ef4444; font-size: 3rem; margin-bottom: 15px;">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+        </div>
+        <h3 style="margin-bottom: 10px;">Hapus Data?</h3>
+        <p id="deleteMessage" style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 25px;"></p>
+        
+        <div class="modal-actions">
+            <button class="btn-cancel" onclick="closeDeleteModal()">Batal</button>
+            <button class="btn-save" onclick="executeDelete()" style="background: #ef4444;">Ya, Hapus!</button>
+        </div>
+    </div>
+</div>
+<div class="modal-dapur" id="waPreviewModal">
+    <div class="modal-content-dapur">
+        <div style="text-align: center; margin-bottom: 15px;">
+            <i class="fa-brands fa-whatsapp" style="color: #25d366; font-size: 3rem;"></i>
+            <h3 style="margin-top: 10px;">Kirim Daftar Belanja?</h3>
+        </div>
+        <div id="waPreviewText" style="background: #f8fafc; padding: 15px; border-radius: 12px; font-size: 0.75rem; white-space: pre-wrap; max-height: 200px; overflow-y: auto; color: #475569; border: 1px solid #e2e8f0; margin-bottom: 20px; font-family: monospace;">
+            </div>
+        <div class="modal-actions">
+            <button class="btn-cancel" onclick="closeWaModal()">Batal</button>
+            <button class="btn-save" onclick="executeSendWA()" style="background: #25d366;">Kirim Sekarang</button>
+        </div>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Analisis Trading - PT. Baginda</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/grafik.css">
+</head>
+<body>
+    <main id="app-container">
+        <header class="page-header-trading">
+            <div class="header-main">
+                <div>
+                    <h2><i class="fa-solid fa-chart-column"></i> ANALISIS PENJUALAN</h2>
+                    <p>Pergerakan Omset & Profit Real-time</p>
+                </div>
+                <button class="btn-history-trigger" onclick="openHistory()">
+                    <i class="fa-solid fa-clock-rotate-left"></i> HISTORY
+                </button>
+            </div>
+            
+            <div id="branch-filter-container" class="filter-scroll">
+                </div>
+        </header>
+
+        <section class="trading-content">
+            <div class="chart-card">
+                <div class="chart-header">
+                    <h3>• Penjualan Bulan Ini</h3>
+                    <span id="label-bulan-ini" class="badge-period">MEI 2026</span>
+                </div>
+                <div class="chart-wrapper-scroll">
+                    <div class="canvas-container" id="container-harian">
+                        <canvas id="chartHarian"></canvas>
+                    </div>
+                </div>
+                <button class="btn-download-chart" onclick="downloadFullChart('container-harian', 'chartHarian')">
+                    <i class="fa-solid fa-download"></i> Download Gambar
+                </button>
+            </div>
+
+            <div class="chart-card">
+                <div class="chart-header">
+                    <h3>• Penjualan Tahun Ini</h3>
+                    <span id="label-tahun-ini" class="badge-period">2026</span>
+                </div>
+                <div class="chart-wrapper-scroll">
+                    <div class="canvas-container" id="container-tahunan">
+                        <canvas id="chartTahunan"></canvas>
+                    </div>
+                </div>
+                <button class="btn-download-chart" onclick="downloadFullChart('container-tahunan', 'chartTahunan')">
+                    <i class="fa-solid fa-download"></i> Download Gambar
+                </button>
+            </div>
+        </section>
+
+        <div id="history-overlay" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #f8fafc; z-index: 9999; overflow-y: auto;">
+    
+    <div style="background: #1e293b; color: white; padding: 20px; display: flex; align-items: center; position: sticky; top: 0; z-index: 10;">
+        <button onclick="closeHistoryFull()" style="background: none; border: none; color: white; font-size: 1.2rem; margin-right: 15px;">
+            <i class="fa-solid fa-arrow-left"></i>
+        </button>
+        <div style="font-weight: 900; letter-spacing: 1px;">ARSIP GRAFIK PENJUALAN</div>
+    </div>
+
+    <div id="history-list-container" style="padding: 15px;">
+        </div>
+</div>
+
+    <nav class="bottom-nav">
+    <a href="sales.html" class="nav-item">
+        <i class="fa-solid fa-house"></i><span>Sales</span>
+    </a>
+    <a href="grafik.html" class="nav-item active">
+        <i class="fa-solid fa-chart-line"></i><span>Grafik</span>
+    </a>
+    <a href="kalkulator.html" class="nav-item">
+        <i class="fa-solid fa-calculator"></i><span>Kalkulator</span>
+    </a>
+    <a href="catatan.html" class="nav-item">
+        <i class="fa-solid fa-note-sticky"></i><span>Catatan</span>
+    </a>
+    <a href="dapur.html" class="nav-item">
+        <i class="fa-solid fa-kitchen-set"></i><span>Dapur</span>
+    </a>
+    <a href="karyawan.html" class="nav-item">
+        <i class="fa-solid fa-users"></i><span>Karyawan</span>
+    </a>
+</nav>
+
+    <script src="javascript/core.js"></script>
+    <script src="javascript/grafik.js"></script>
+</body>
+</html>

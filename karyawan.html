@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Manajemen Karyawan - PT. Baginda</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+     <link rel="stylesheet" href="css/global.css"> <link rel="stylesheet" href="css/karyawan.css">
+</head>
+<body>
+
+    <main id="app-container">
+        <section id="page-karyawan" class="page active">
+            <div id="employee-list-view">
+                <header class="page-header">
+                    <h2><i class="fa-solid fa-users"></i> Tim PT. Baginda</h2>
+                    <p>Kelola absensi & penggajian karyawan harian</p>
+                </header>
+                
+                <div id="main-employee-grid" class="emp-grid">
+                    </div>
+
+                <div class="footer-actions">
+                    <button class="btn-primary" onclick="openAddEmployeeModal()">
+                        <i class="fa-solid fa-user-plus"></i> Tambah Karyawan
+                    </button>
+                </div>
+            </div>
+
+            <div id="employee-detail-view" class="hidden">
+    <button class="btn-back" onclick="backToEmpList()">
+        <i class="fa-solid fa-arrow-left"></i> KEMBALI
+    </button>
+    
+    <div id="personal-dashboard"></div>
+    
+    <div id="employee-logs-container"></div>
+</div>
+            </div>
+        </section>
+    </main>
+
+    <div id="slip-gaji-modal" class="modal-dapur">
+    <div class="modal-content-dapur">
+        
+        <p style="text-align:center; font-weight:800; color:#64748b; margin:0; font-size:0.8rem;">PREVIEW SLIP GAJI</p>
+
+        <div id="slip-wrapper">
+            <div id="slip-content">
+                </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px;">
+    <button class="btn-cancel" onclick="closeSlipModal()" style="margin:0; padding:15px; border-radius:12px; font-weight:700; font-size:0.7rem;">
+        TUTUP
+    </button>
+    <button class="btn-save" onclick="downloadSlip()" style="margin:0; padding:15px; border-radius:12px; font-weight:700; background:#64748b; border:none; color:white; font-size:0.7rem;">
+        SIMPAN
+    </button>
+    <button class="btn-save" onclick="printSlip()" style="margin:0; padding:15px; border-radius:12px; font-weight:700; background:#3b82f6; border:none; color:white; font-size:0.7rem;">
+        CETAK
+    </button>
+</div>
+
+    </div>
+</div>
+
+    <nav class="bottom-nav">
+    <a href="sales.html" class="nav-item" id="nav-sales">
+        <i class="fa-solid fa-house"></i><span>Sales</span>
+    </a>
+    <a href="grafik.html" class="nav-item" id="nav-grafik">
+        <i class="fa-solid fa-chart-line"></i><span>Grafik</span>
+    </a>
+    <a href="kalkulator.html" class="nav-item">
+        <i class="fa-solid fa-calculator"></i><span>Kalkulator</span>
+    </a>
+    <a href="catatan.html" class="nav-item">
+        <i class="fa-solid fa-note-sticky"></i><span>Catatan</span>
+    </a>
+    <a href="dapur.html" class="nav-item" id="nav-dapur">
+        <i class="fa-solid fa-kitchen-set"></i><span>Dapur</span>
+    </a>
+    <a href="karyawan.html" class="nav-item active" id="nav-karyawan"> <i class="fa-solid fa-users"></i><span>Karyawan</span>
+</a>
+</nav>
+
+<div id="addEmployeeModal" class="modal-dapur">
+    <div class="modal-content-dapur">
+        <h3>Tambah Tim Baru</h3>
+        <input type="text" id="newEmpName" placeholder="Nama Lengkap" class="input-dapur">
+        <input type="text" id="newEmpJabatan" placeholder="Jabatan (Helper/Admin/dll)" class="input-dapur">
+        <input type="text" id="newEmpLokasi" placeholder="Penempatan (Surabaya/Pusat)" class="input-dapur">
+        <input type="text" id="newEmpGaji" placeholder="Gaji per Hari (Rp)" class="input-dapur">
+        <div class="modal-actions">
+            <button class="btn-cancel" onclick="closeAddEmpModal()">Batal</button>
+            <button class="btn-save" onclick="saveNewEmployee()">Simpan</button>
+        </div>
+    </div>
+</div>
+
+<div id="liburModal" class="modal-dapur">
+    <div class="modal-content-dapur">
+        <h3>Alasan Libur</h3>
+        <p id="liburEmpName" style="font-size:0.8rem; color:var(--text-muted);"></p>
+        <input type="text" id="alasanLiburInput" placeholder="Sakit / Izin / Acara Keluarga" class="input-dapur">
+        <div class="modal-actions">
+            <button class="btn-cancel" onclick="closeLiburModal()">Batal</button>
+            <button class="btn-save" onclick="submitLibur()">Simpan</button>
+        </div>
+    </div>
+</div>
+
+<div id="bayarGajiModal" class="modal-dapur">
+    <div class="modal-content-dapur">
+        <h3>Pembayaran Gaji</h3>
+        <input type="text" id="bonusNominal" placeholder="Nominal Bonus (isi 0 jika tidak ada)" class="input-dapur">
+        <input type="text" id="bonusKeterangan" placeholder="Keterangan Bonus (ex: Bonus Kerajinan)" class="input-dapur">
+        <div class="modal-actions">
+            <button class="btn-cancel" onclick="closeBayarModal()">Batal</button>
+            <button class="btn-save" onclick="processPayment()">Bayar Sekarang</button>
+        </div>
+    </div>
+</div>
+
+<div id="kasbonModal" class="modal-dapur">
+    <div class="modal-content-dapur">
+        <h3>Input Kasbon</h3>
+        <input type="text" id="kasbonAmount" placeholder="Nominal Kasbon" class="input-dapur">
+        <div class="modal-actions">
+            <button class="btn-cancel" onclick="closeKasbonModal()">Batal</button>
+            <button class="btn-save" onclick="submitKasbon()">Potong Saldo</button>
+        </div>
+    </div>
+</div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="javascript/core.js"></script>
+<script src="javascript/karyawan.js"></script>
+</body>
+</html>

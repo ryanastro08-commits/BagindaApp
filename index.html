@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Akses PIN - Baginda Finance System</title>
+<style>
+    /* Reset & Tipografi */
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    }
+
+    /* Gaya Global */
+    body {
+        background: #f8f9fa; /* Warna latar belakang bersih */
+        height: 100vh;
+        width: 100vw;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden; /* Mencegah scroll saat transisi */
+    }
+
+    /* === BAGIAN 1: SPLASH SCREEN (benner.jpg) === */
+    #splash-screen {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: #ffffff; /* Latar belakang cadangan */
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 9999; /* Pastikan selalu di atas */
+        transition: opacity 1s ease-out, visibility 1s ease-out;
+    }
+
+    #splash-screen.fade-out {
+        opacity: 0;
+        visibility: hidden;
+    }
+
+    .splash-image {
+        width: 100%;
+        height: 100%;
+        object-fit: cover; /* Gambar memenuhi layar, rasio tetap */
+        object-position: center; /* Fokus di tengah gambar */
+    }
+
+    /* === BAGIAN 2: LAYAR AKSES PIN === */
+    #pin-screen {
+        width: 100%;
+        max-width: 380px; /* Lebar container lebih elegan */
+        background: #ffffff;
+        border-radius: 40px; /* Sudut lebih lembut */
+        padding: 50px 30px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.05); /* Shadow halus */
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        opacity: 0; /* Mulai dengan transparan */
+        transition: opacity 1s ease-in; /* Transisi muncul */
+    }
+
+    #pin-screen.active {
+        opacity: 1; /* Muncul setelah splash screen hilang */
+    }
+
+    /* Logo & Judul */
+    .logo-container {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        margin-bottom: 20px;
+    }
+
+    .main-logo {
+        max-width: 180px;
+        height: auto;
+        object-fit: contain;
+    }
+
+    .title {
+        font-size: 18px;
+        font-weight: 600;
+        color: #212529;
+        margin-bottom: 40px;
+        text-align: center;
+    }
+
+    /* Area Titik PIN */
+    .pin-wrapper {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        margin-bottom: 30px;
+    }
+
+    .pin-dots {
+        display: flex;
+        gap: 20px;
+        margin-bottom: 20px;
+    }
+
+    .dot {
+        width: 12px;
+        height: 12px;
+        background: transparent;
+        border: 2px solid #dee2e6; /* Batas titik awal */
+        border-radius: 50%;
+        transition: all 0.3s ease;
+    }
+
+    .dot.active {
+        background: #212529; /* Warna titik saat terisi */
+        border-color: #212529;
+        transform: scale(1.1); /* Sedikit membesar */
+    }
+
+    .label {
+        font-size: 14px;
+        color: #6c757d;
+        margin-bottom: 30px;
+    }
+
+    /* Keypad */
+    .keypad {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+        width: 100%;
+    }
+
+    .key {
+        width: 70px;
+        height: 70px;
+        border-radius: 50%;
+        background: #f1f3f5; /* Warna tombol default */
+        color: #212529;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        font-size: 24px;
+        font-weight: 500;
+        cursor: pointer;
+        border: none;
+        transition: all 0.2s ease;
+        outline: none;
+    }
+
+    .key span {
+        font-size: 9px;
+        font-weight: 700;
+        color: #adb5bd;
+        margin-top: -2px;
+    }
+
+    .key:hover {
+        background: #e9ecef;
+    }
+
+    .key:active {
+        background: #dee2e6;
+        transform: scale(0.95);
+    }
+
+    /* Tombol Aksi (Hapus/DEL) */
+    .key.action {
+        background: transparent;
+    }
+
+    .key.action:hover {
+        background: rgba(0,0,0,0.02);
+    }
+
+    /* Animasi Salah PIN (Shake) */
+    .shake {
+        animation: shake 0.4s;
+    }
+
+    @keyframes shake {
+        0%, 100% { transform: translateX(0); }
+        20%, 60% { transform: translateX(-8px); }
+        40%, 80% { transform: translateX(8px); }
+    }
+</style>
+</head>
+<body>
+
+    <div id="splash-screen">
+        <img src="img/benner.jpg" alt="Baginda Finance System Banner" class="splash-image">
+    </div>
+
+    <div id="pin-screen">
+        <div class="logo-container">
+            <img src="img/logobaginda.png" alt="Logo Baginda" class="main-logo">
+        </div>
+
+        <div class="title">Selamat Datang Kembali, Selamat Bekerja</div>
+
+        <div class="pin-wrapper" id="pinWrapper">
+            <div class="pin-dots">
+                <div class="dot"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+            </div>
+        </div>
+
+        <div class="label">Masukkan PIN CEO</div>
+
+        <div class="keypad">
+            <div class="key" onclick="inputPin(1)">1</div>
+            <div class="key" onclick="inputPin(2)">2<span>ABC</span></div>
+            <div class="key" onclick="inputPin(3)">3<span>DEF</span></div>
+            <div class="key" onclick="inputPin(4)">4<span>GHI</span></div>
+            <div class="key" onclick="inputPin(5)">5<span>JKL</span></div>
+            <div class="key" onclick="inputPin(6)">6<span>MNO</span></div>
+            <div class="key" onclick="inputPin(7)">7<span>PQRS</span></div>
+            <div class="key" onclick="inputPin(8)">8<span>TUV</span></div>
+            <div class="key" onclick="inputPin(9)">9<span>WXYZ</span></div>
+            
+            <div class="key action"></div> <div class="key" onclick="inputPin(0)">0</div>
+            <div class="key action" onclick="hapus()" style="font-size: 12px; letter-spacing: 1px; color: #adb5bd;">DEL</div>
+        </div>
+    </div>
+
+<script>
+    // Konfigurasi & Data
+    let pin = "";
+    // PIN CEO Baginda Group
+    const validPins = ["080505", "130506"]; 
+    const SPLASH_DURATION = 3000; 
+
+    const splashScreen = document.getElementById('splash-screen');
+    const pinScreen = document.getElementById('pin-screen');
+    const dots = document.querySelectorAll(".dot");
+    const wrapper = document.getElementById("pinWrapper");
+
+    // --- ALUR 1: SPLASH KE PIN ---
+    window.addEventListener('load', () => {
+        setTimeout(() => {
+            splashScreen.classList.add('fade-out');
+            setTimeout(() => {
+                pinScreen.classList.add('active');
+            }, 100);
+            setTimeout(() => {
+                splashScreen.style.display = 'none';
+            }, 1000);
+        }, SPLASH_DURATION);
+    });
+
+    // --- ALUR 2: INPUT PIN ---
+    function inputPin(num) {
+        if (pin.length >= 6) return; 
+
+        pin += num;
+        dots[pin.length - 1].classList.add("active");
+
+        if (pin.length === 6) {
+            setTimeout(checkPin, 300); // Beri jeda dikit biar titik ke-6 kelihatan terisi
+        }
+    }
+
+    function hapus() {
+        if (pin.length === 0) return;
+        dots[pin.length - 1].classList.remove("active");
+        pin = pin.slice(0, -1);
+    }
+
+    // --- ALUR 3: VALIDASI & REDIRECT KE SALES ---
+    function checkPin() {
+        if (validPins.includes(pin)) {
+            // 1. Simpan status login (Satpam Halaman)
+            localStorage.setItem('isLoggedIn', 'true');
+            localStorage.setItem('loginTime', Date.now());
+
+            // 2. Redirect ke halaman Sales sebagai beranda utama
+            window.location.href = "sales.html"; 
+        } else {
+            errorPin();
+        }
+    }
+
+    function errorPin() {
+        if (navigator.vibrate) navigator.vibrate(200);
+        wrapper.classList.add("shake");
+
+        setTimeout(() => {
+            wrapper.classList.remove("shake");
+            resetPin();
+        }, 400);
+    }
+
+    function resetPin() {
+        pin = "";
+        dots.forEach(dot => dot.classList.remove("active"));
+    }
+</script>
+
+</body>
+</html>

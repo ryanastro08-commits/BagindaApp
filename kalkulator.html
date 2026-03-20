@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Kalkulator - PT. Baginda</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/kalkulator.css">
+</head>
+<body class="body-kalkulator">
+
+    <div class="display-container">
+        <div id="history"></div>
+        <div id="result">0</div>
+    </div>
+
+    <div class="slider-wrapper" id="slider">
+        <div class="panel-main">
+            <div class="num-pad">
+                <button class="btn-calc btn-num" onclick="press('7')">7</button>
+                <button class="btn-calc btn-num" onclick="press('8')">8</button>
+                <button class="btn-calc btn-num" onclick="press('9')">9</button>
+                <button class="btn-calc btn-num" onclick="press('4')">4</button>
+                <button class="btn-calc btn-num" onclick="press('5')">5</button>
+                <button class="btn-calc btn-num" onclick="press('6')">6</button>
+                <button class="btn-calc btn-num" onclick="press('1')">1</button>
+                <button class="btn-calc btn-num" onclick="press('2')">2</button>
+                <button class="btn-calc btn-num" onclick="press('3')">3</button>
+                <button class="btn-calc btn-num" onclick="press(',')">,</button>
+                <button class="btn-calc btn-num" onclick="press('0')">0</button>
+                <button class="btn-calc btn-equal" onclick="calculate()">=</button>
+            </div>
+            <div class="op-pad">
+                <button class="btn-calc btn-del" onclick="backspace()">DEL</button>
+                <button class="btn-calc btn-op" onclick="press('÷')">÷</button>
+                <button class="btn-calc btn-op" onclick="press('×')">×</button>
+                <button class="btn-calc btn-op" onclick="press('-')">−</button>
+                <button class="btn-calc btn-op" onclick="press('+')">+</button>
+            </div>
+        </div>
+
+        <div class="panel-sci">
+            <div class="sci-dummy">
+                <button class="btn-calc btn-sci">7</button><button class="btn-calc btn-sci">4</button>
+                <button class="btn-calc btn-sci">1</button><button class="btn-calc btn-sci">,</button>
+                <button class="btn-calc btn-sci">0</button>
+            </div>
+            <div class="sci-ops">
+                <button class="btn-calc btn-sci btn-ac" onclick="clearAll()">AC</button>
+                <button class="btn-calc btn-sci">RAD</button>
+                <button class="btn-calc btn-sci" onclick="press('%')">%</button>
+                <button class="btn-calc btn-sci" onclick="press('sin(')">sin</button>
+                <button class="btn-calc btn-sci" onclick="press('cos(')">cos</button>
+                <button class="btn-calc btn-sci" onclick="press('tan(')">tan</button>
+                <button class="btn-calc btn-sci" onclick="press('π')">π</button>
+                <button class="btn-calc btn-sci" onclick="press('sqrt(')">√</button>
+                <button class="btn-calc btn-sci" onclick="press('(')">(</button>
+            </div>
+        </div>
+    </div>
+
+    <nav class="bottom-nav">
+        <a href="sales.html" class="nav-item"><i class="fa-solid fa-house"></i><span>Sales</span></a>
+        <a href="grafik.html" class="nav-item"><i class="fa-solid fa-chart-line"></i><span>Grafik</span></a>
+        <a href="kalkulator.html" class="nav-item active"><i class="fa-solid fa-calculator"></i><span>Kalkulator</span></a>
+        <a href="catatan.html" class="nav-item"><i class="fa-solid fa-note-sticky"></i><span>Catatan</span></a>
+        <a href="dapur.html" class="nav-item"><i class="fa-solid fa-kitchen-set"></i><span>Dapur</span></a>
+        <a href="karyawan.html" class="nav-item"><i class="fa-solid fa-users"></i><span>Karyawan</span></a>
+    </nav>
+
+    <script src="javascript/core.js"></script>
+    <script src="javascript/kalkulator.js"></script>
+</body>
+</html>
